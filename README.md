@@ -1,97 +1,283 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
 
-# Getting Started
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+**Mealify - A modern, feature-rich recipe finder built with React Native CLI**
 
-## Step 1: Start Metro
+---
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## 📱 Screenshots
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+| iOS 26 (Liquid Glass) | iOS 18 | Android |
+|:---:|:---:|:---:|
+| ![iOS 26](src/assets/iOS26.2.png) | ![iOS 18](src/assets/iOS18.png) | ![Android](src/assets/Android.png) |
+| Native Liquid Glass tab bar | System blur tab bar | Material You tab bar |
 
-```sh
-# Using npm
-npm start
+---
 
-# OR using Yarn
-yarn start
+## ✨ Features
+
+### Core Features
+| Feature | Description |
+|---|---|
+| 🏠 **Home Screen** | Featured random meal, "This Week's Top Picks" horizontal scroll, category browser, meal grid |
+| 🔍 **Smart Search** | 3 modes — By Name (live), By Ingredient, Filter by Area + Category |
+| 📄 **Recipe Detail** | Full-bleed hero image, ingredients with serving calculator, step-by-step instructions, YouTube |
+| ❤️ **Favorites** | Save/remove recipes, persisted across app restarts via AsyncStorage |
+| 📂 **Category View** | Browse all meals in any category |
+| 💫 **Splash Screen** | Branded launch screen with app logo |
+
+### Bonus Features
+| Feature | Description |
+|---|---|
+| 🌙 **Theme Toggle** | Light / Dark mode with persistent preference |
+| 🍽️ **Serving Calculator** | Scale ingredient quantities for 1–50 servings in real time |
+| 🥕 **Ingredient Search** | Find recipes by what's in your fridge |
+| 🎛️ **Filter by Area + Category** | 27 cuisines × 14 categories filter chips |
+| 🏆 **Top Picks Section** | 5 parallel random meals fetched via `Promise.all` |
+| 💎 **Liquid Glass UI** | iOS 26 native Liquid Glass on tab bar, buttons, cards |
+
+---
+
+## 🛠 Tech Stack
+
+| Technology                             | Version | Purpose                             |
+| -------------------------------------- | ------- | ----------------------------------- |
+| **React Native CLI**                   | 0.84.1  | Core mobile app framework           |
+| **React**                              | 19.2.3  | UI library                          |
+| **TypeScript**                         | 5.x     | Type safety                         |
+| **Redux Toolkit** (`@reduxjs/toolkit`) | 2.11.2  | API calls + global state management |
+| **React Redux**                        | 9.2.0   | Binding Redux with React            |
+| **React Navigation (Core)**            | 7.1.33  | Navigation container                |
+| **Native Stack Navigator**             | 7.14.5  | Stack-based navigation              |
+| **Bottom Tabs Navigator**              | 7.15.5  | Tab-based navigation                |
+| **AsyncStorage**                       | 2.2.0   | Local storage (favorites, theme)    |
+| **Lucide React Native**                | 0.577.0 | Modern icon system                  |
+| **@callstack/liquid-glass**            | 0.7.0   | iOS-style glass UI effect           |
+| **react-native-safe-area-context**     | 5.5.2   | Safe area handling                  |
+| **react-native-screens**               | 4.24.0  | Native screen optimization          |
+| **react-native-svg**                   | 15.15.4 | SVG rendering (icons/graphics)      |
+| **@react-native/new-app-screen**       | 0.84.1  | Default RN new app screen utilities |
+| **TheMealDB API**                      | Free v1 | Recipe data source                  |
+
+---
+
+## 📁 Project Structure
+
+```
+Mealify/
+├── App.tsx
+└── src/
+    ├── types/
+    │   └── index.ts
+    │
+    ├── constants/
+    │   ├── index.ts
+    │   └── theme.ts
+    │
+    ├── utils/
+    │   ├── api.ts
+    │   ├── helpers.ts
+    │   └── storage.ts
+    │
+    ├── store/
+    │   ├── index.ts
+    │   └── slices/
+    │       ├── mealsSlice.ts
+    │       ├── favoritesSlice.ts
+    │       └── themeSlice.ts
+    │
+    ├── hooks/
+    │   ├── redux.ts
+    │   └── useTheme.ts
+    │
+    ├── components/
+    │   ├── FeaturedCard.tsx
+    │   ├── TopPicksCard.tsx
+    │   ├── MealCard.tsx
+    │   ├── CategoryChip.tsx
+    │   ├── SearchBar.tsx
+    │   ├── ServingCalculator.tsx
+    │   ├── YoutubePlayer.tsx
+    │   ├── LiquidGlassCard.tsx
+    │   ├── LiquidGlassTab.tsx
+    │   ├── ThemeToggle.tsx
+    │   ├── SkeletonLoader.tsx
+    │   ├── EmptyState.tsx
+    │   └── ErrorState.tsx
+    │
+    ├── screens/
+    │   ├── SplashScreen.tsx
+    │   ├── HomeScreen.tsx
+    │   ├── SearchScreen.tsx
+    │   ├── FavoritesScreen.tsx
+    │   ├── RecipeDetailScreen.tsx
+    │   └── CategoryMealsScreen.tsx
+    │
+    └── navigation/
+        └── AppNavigator.tsx
 ```
 
-## Step 2: Build and run your app
+---
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+## 🚀 Setup Instructions
 
-### Android
+### Prerequisites
 
-```sh
-# Using npm
-npm run android
+Make sure your React Native development environment is set up:
 
-# OR using Yarn
-yarn android
+- **Node.js** >= 18
+- **React Native CLI** environment ([guide](https://reactnative.dev/docs/environment-setup))
+- **iOS**: macOS + Xcode 26+
+- **Android**: Android Studio + JDK 17 + Android SDK
+
+### Installation
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/nikul6/Mealify.git
+cd Mealify
+
+# 2. Install dependencies
+npm install or yarn install
+
+# 3. iOS — install CocoaPods
+cd ios && pod install && cd ..
 ```
 
-### iOS
+### Running the App
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+```bash
+# ── iOS ──────────────────────────────
+npx react-native run-ios
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+# Run on a specific simulator
+npx react-native run-ios --simulator="iPhone 17 Pro Max"
 
-```sh
-bundle install
+# ── Android ──────────────────────────────
+npx react-native run-android
+```
+---
+
+## 🌐 API Integration
+
+All data is sourced from **[TheMealDB](https://www.themealdb.com/api.php)** free tier (v1).
+
+| Endpoint | Used For |
+|---|---|
+| `/random.php` | Featured meal of the day |
+| `/random.php` × 5 | Top Picks (parallel `Promise.all`) |
+| `/categories.php` | Category list with icons |
+| `/filter.php?c=` | Meals by category |
+| `/filter.php?a=` | Meals by cuisine area |
+| `/filter.php?i=` | Meals by ingredient |
+| `/search.php?s=` | Search meals by name (live) |
+| `/lookup.php?i=` | Full meal details by ID |
+| `/list.php?a=list` | All available areas |
+
+### Error Handling Strategy
+- All thunks use `rejectWithValue` for typed error propagation
+- Network timeout: 10 seconds per request
+- Loading states: `idle → loading → succeeded | failed`
+- Every screen has a retry button on error
+- Ingredient measures use `Unicode fraction → decimal` parsing for serving calculator
+
+---
+
+## 🏗 Redux Architecture
+
+```
+store/
+├── mealsSlice
+│   ├── searchMeals              - /search.php?s=
+│   ├── searchMealsByIngredient  - /filter.php?i=
+│   ├── fetchRandomMeal          - /random.php  (featured card)
+│   ├── fetchTopPicks            - Promise.all(5× /random.php)
+│   ├── fetchCategories          - /categories.php
+│   ├── fetchMealsByCategory     - /filter.php?c=
+│   ├── fetchMealById            - /lookup.php?i=
+│   └── fetchMealsByArea         - /filter.php?a=
+│
+├── favoritesSlice
+│   ├── loadFavorites            - AsyncStorage read (app startup)
+│   ├── addFavorite              - AsyncStorage write + in-memory
+│   └── removeFavorite           → AsyncStorage delete + in-memory
+│
+└── themeSlice
+    ├── loadTheme                - AsyncStorage read (app startup)
+    ├── setTheme                 - AsyncStorage write
+    └── toggleTheme              - instant toggle + background persist
+```
+---
+
+## 📋 Assignment Checklist
+
+### Core Requirements
+- [x] React Native CLI
+- [x] TypeScript — fully typed codebase
+- [x] React Navigation — Stack + Native Bottom Tabs
+- [x] Redux Toolkit — all API calls + global state
+- [x] AsyncStorage — favorites + theme persistence
+- [x] Search for meals
+- [x] Display recipe cards (image, name, category)
+- [x] Recipe details screen (ingredients, instructions)
+- [x] Loading states (custom skeleton loaders)
+- [x] Error handling (retry-able error states)
+- [x] Clean folder structure (`src/components`, `src/screens`, etc.)
+
+### Bonus Features
+- [x] Save Favorites
+- [x] Theme Toggle (Light / Dark)
+- [x] Liquid Glass UI (iOS 26 + older iOS fallback + Android fallback)
+- [x] Serving Size Calculator
+- [x] Search by Ingredient
+- [x] Filter by Area + Category (Smart Search)
+- [x] This Week's Top Picks (parallel API thunks)
+- [x] Splash Screen
+- [x] YouTube recipe video (opens native app)
+- [x] Smooth transitions (native stack animations)
+
+---
+
+## 📦 Dependencies
+
+```json
+{
+    "@callstack/liquid-glass": "^0.7.0",
+    "@react-native-async-storage/async-storage": "^2.2.0",
+    "@react-native/new-app-screen": "0.84.1",
+    "@react-navigation/bottom-tabs": "^7.15.5",
+    "@react-navigation/native": "^7.1.33",
+    "@react-navigation/native-stack": "^7.14.5",
+    "@reduxjs/toolkit": "^2.11.2",
+    "lucide-react-native": "^0.577.0",
+    "react": "19.2.3",
+    "react-native": "0.84.1",
+    "react-native-safe-area-context": "^5.5.2",
+    "react-native-screens": "^4.24.0",
+    "react-native-svg": "^15.15.4",
+    "react-redux": "^9.2.0"
+}
 ```
 
-Then, and every time you update your native dependencies, run:
+---
 
-```sh
-bundle exec pod install
-```
+## 🔗 Reference Links
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+- [TheMealDB API](https://www.themealdb.com/api.php)
+- [React Navigation Docs](https://reactnavigation.org/docs/getting-started)
+- [Redux Toolkit Docs](https://redux-toolkit.js.org/introduction/getting-started)
+- [AsyncStorage Docs](https://react-native-async-storage.github.io/async-storage)
+- [Lucide React Native](https://lucide.dev/guide/packages/lucide-react-native)
+- [Liquid Glass](https://github.com/callstack/liquid-glass)
+- [Native Bottom Tabs Navigator](https://reactnavigation.org/docs/native-bottom-tab-navigator)
 
-```sh
-# Using npm
-npm run ios
+---
 
-# OR using Yarn
-yarn ios
-```
+## 👤 Author
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+Built for the **Dev Innovations Labs** React Native Developer Assignment.
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+---
 
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+<div align="center">
+  <sub>Powered by Mealify · Built with using React Native</sub>
+</div>
